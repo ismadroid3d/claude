@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 40" preserveAspectRatio="none">
+  <!-- marca-texto amarelo com borda irregular -->
+  <path fill="#FFE34D" opacity="0.92" d="M3,7 L40,4 L82,6 L130,3 L178,6 L224,3 L262,5 L297,3 L298,14 L295,26 L297,36 L258,38 L214,35 L168,38 L120,36 L76,38 L34,36 L2,37 L4,24 L1,14 Z"/>
+  <path fill="#FFD92E" opacity="0.45" d="M8,10 L120,8 L230,10 L294,8 L292,16 L180,15 L60,17 L6,16 Z"/>
+  <path fill="#FFD92E" opacity="0.4" d="M6,27 L110,29 L220,27 L293,29 L294,33 L190,34 L80,33 L5,33 Z"/>
+</svg>

@@ -1,0 +1,100 @@
+/* Estrutura comum a todos os estilos. O estilo.css de cada estilo só veste. */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: var(--W); height: var(--H); overflow: hidden; }
+#root { position: relative; width: 100%; height: 100%; overflow: hidden; -webkit-font-smoothing: antialiased; text-rendering: geometricPrecision; }
+.fundo { position: absolute; inset: 0; }
+.palco { position: absolute; left: var(--mx, 108px); right: var(--mx, 108px); top: var(--topo, 200px); bottom: var(--base, 190px);
+  display: flex; flex-direction: column; justify-content: flex-start; gap: var(--gap, 36px); }
+.palco.centro { justify-content: center; }
+.palco > * { flex: none; }
+.ln { display: block; }
+.tit .ln, .sub, .cta-linha { text-wrap: balance; }
+.txt .p, .it-t, .bolha, .jan-txt { text-wrap: pretty; }
+
+/* destaque e riscado, palavra por palavra (a marca passa e quebra linha normal) */
+.dw, .rw { position: relative; display: inline-block; }
+.db, .rl { position: absolute; display: block; pointer-events: none; }
+.dt, .rt { position: relative; }
+.rl { left: -4%; right: -4%; top: 50%; height: 0.085em; margin-top: -0.04em; transform-origin: left center; }
+
+/* digitação */
+.dig { position: relative; display: block; }
+.dig-fantasma { visibility: hidden; }
+.dig-vivo { position: absolute; left: 0; top: 0; right: 0; }
+.dig-vivo i.ch { display: none; font-style: inherit; }
+.cur { display: inline-block; width: 3px; height: 1.05em; vertical-align: -0.17em; margin-left: 2px; background: currentColor; }
+
+/* mídia */
+.md { position: relative; overflow: hidden; }
+.md img, .md video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.md-grande, .md-baixo { flex: 1 1 auto !important; min-height: 0; }
+
+/* lista */
+.lista { list-style: none; display: flex; flex-direction: column; }
+.it { display: flex; align-items: flex-start; }
+.mk { flex: none; display: flex; align-items: center; justify-content: center; }
+.ck { width: 100%; height: 100%; display: block; }
+.ck-p { fill: none; stroke-dasharray: 1; stroke-dashoffset: 0; }
+
+/* janela de prompt e chat */
+.jan-topo, .chat-topo, .jan-pe, .cm-campo { display: flex; align-items: center; }
+.jan-bot { margin-left: auto; display: flex; gap: 8px; }
+.jan-bot i { display: block; border-radius: 50%; }
+.jan-pe { justify-content: space-between; }
+.enviar { display: flex; align-items: center; justify-content: center; flex: none; }
+.enviar svg, .anexo-ic svg, .dm-ic svg { width: 55%; height: 55%; display: block; }
+.ia-ic { flex: none; display: inline-flex; }
+.ia-ic svg { width: 100%; height: 100%; display: block; }
+.anexo, .jan-resp { display: flex; align-items: center; }
+.anexo-ic { display: inline-flex; align-items: center; justify-content: center; flex: none; }
+.chat-corpo { display: flex; flex-direction: column; }
+.msg { display: flex; align-items: flex-end; }
+.msg.eu { justify-content: flex-end; }
+.bolha-caixa { position: relative; }
+.bolha.pontos { position: absolute; left: 0; top: 0; display: flex; align-items: center; }
+.bolha.pontos b { display: block; border-radius: 50%; background: currentColor; opacity: 0.5; }
+
+/* antes e depois */
+.ad { display: flex; align-items: center; position: relative; }
+.ad-card { position: relative; flex: 1 1 0; min-width: 0; }
+.ad-md { width: 100%; }
+.ad-meio { flex: none; display: flex; align-items: center; justify-content: center; position: relative; z-index: 3; }
+.ad-meio .seta, .ad-seta .seta { width: 50%; height: 50%; display: block; }
+.ad-rot { position: absolute; z-index: 2; }
+.ad-num { display: flex; align-items: center; justify-content: center; }
+.ad-seta { display: inline-flex; }
+
+/* número grande */
+.num-grande { display: flex; align-items: baseline; justify-content: center; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* chamada final */
+.cta-linha { white-space: nowrap; }
+.cta-pal { position: relative; display: inline-block; }
+.cta-pal .db { left: 0; right: 0; top: 0; bottom: 0; }
+.cta-t { position: relative; }
+.cm-txt { position: relative; flex: 1; min-width: 0; }
+.cm-ph { position: absolute; left: 0; top: 0; white-space: nowrap; }
+.dm { display: flex; align-items: center; }
+.dm-txt { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.dm-ic { display: inline-flex; flex: none; }
+
+/* cabeçalho e rodapé */
+.cab, .rod { position: absolute; display: flex; align-items: center; }
+.selo { display: block; flex: none; }
+.arrasta { display: inline-flex; align-items: center; }
+.seta { display: block; flex: none; }
+.decor { position: absolute; pointer-events: none; }
+
+/* tela cheia: a mídia ocupa a lâmina, o cabeçalho e o cartão de texto ficam por cima */
+.tc-fundo { position: absolute; inset: 0; z-index: 1; overflow: hidden; }
+.tc-fundo .md { position: absolute !important; inset: 0 !important; width: 100% !important; height: 100% !important; border-radius: 0 !important;
+  border: 0 !important; box-shadow: none !important; margin: 0 !important; transform: none; }
+.tc-veu { position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(180deg, rgba(0,0,0,0.42) 0%, rgba(0,0,0,0) 20%, rgba(0,0,0,0) 52%, rgba(0,0,0,0.5) 100%); }
+#root.t-tela_cheia > :not(.fundo):not(.tc-fundo):not(.tc-veu) { z-index: 3; }
+.palco.tc-palco { justify-content: flex-end; }
+.palco.tc-palco.tc-topo { justify-content: flex-start; }
+.tc-cartao { align-self: flex-start; max-width: 100%; display: flex; flex-direction: column; gap: 14px; padding: 26px 34px 30px;
+  background: #fff; color: #141413; border-radius: 30px; box-shadow: 0 22px 54px rgba(0,0,0,0.38); }
+.tc-cartao .tit { text-align: left; }
+.tc-cartao .rot { margin: 0; }

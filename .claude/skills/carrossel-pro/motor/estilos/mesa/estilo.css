@@ -1,0 +1,197 @@
+/* MESA: foto de mesa de corte verde vista de cima, título em fita preta (destaque amarelo), folha branca no centro,
+   bolha escrita à mão e adesivos desenhados balançando (modelo: carrossel do Gannon Meyer).
+   O estilo.js reorganiza a lâmina: .cabeca (a fita do título) e .folha (o papel branco com o conteúdo, a bolha e os adesivos). */
+:root { --fita: #191917; --fita-txt: #F6F6F4; --amarelo: #F7E438; --papel: #FAFAF8; --tinta: #1d1d1b; --cinza: #5C5C58;
+  --verm: #E0322B; --borda: #E6E6E3;
+  --mx: 60px; --topo: 60px; --base: 150px; --gap: 46px; }
+html, body { background: #0f4a36; }
+.fundo { background: #0f4a36 url("assets/mesa.jpg") center / cover no-repeat; }
+#root { font-family: "Inter", sans-serif; color: var(--tinta); font-feature-settings: "cv11" 1, "ss03" 1; }
+
+/* ---------- linha branca contínua (emenda de uma lâmina pra outra em y = H - 62) ---------- */
+.linha { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; }
+.linha path { fill: none; stroke: #F9F9F6; stroke-width: 8; stroke-linecap: round; stroke-linejoin: round; display: none; }
+#root .linha .l-a { display: inline; }
+#root:is(.n3, .n7, .n11, .n15, .n19) .linha .l-a, #root:is(.n4, .n8, .n12, .n16, .n20) .linha .l-a,
+#root:is(.n5, .n9, .n13, .n17) .linha .l-a, #root.t-capa .linha .l-a, #root.ultima .linha .l-a { display: none; }
+#root:is(.n3, .n7, .n11, .n15, .n19):not(.ultima):not(.t-capa) .linha .l-b { display: inline; }
+#root:is(.n4, .n8, .n12, .n16, .n20):not(.ultima):not(.t-capa) .linha .l-c { display: inline; }
+#root:is(.n5, .n9, .n13, .n17):not(.ultima):not(.t-capa) .linha .l-d { display: inline; }
+#root.t-capa .linha .l-capa { display: inline; }
+#root.ultima:not(.t-capa) .linha .l-fim { display: inline; }
+
+/* ---------- crachá do perfil (etiqueta de papel colada embaixo à esquerda) ---------- */
+.cracha-sombra { position: absolute; left: 40px; bottom: 34px; filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.4)); rotate: -2.5deg; z-index: 4; }
+.cracha { display: flex; align-items: center; gap: 12px; padding: 10px 24px 10px 12px; background: #F2F0EA;
+  clip-path: polygon(1% 6%, 18% 2%, 40% 5%, 63% 1%, 85% 4%, 99.4% 2%, 98% 50%, 100% 96%, 78% 99%, 55% 95%, 31% 99%, 9% 96%, 0% 99%, 1.6% 52%); }
+.cracha .av { width: 46px; height: 46px; border-radius: 50%; display: block; }
+.cracha .arroba { font-size: 26px; font-weight: 650; letter-spacing: -0.02em; color: #1b1b1a; }
+.cracha .selo { width: 24px; height: 24px; margin-left: -4px; }
+
+/* ---------- FITA do título ---------- */
+.cabeca { position: relative; align-self: center; max-width: 100%; z-index: 1; filter: drop-shadow(0 6px 9px rgba(0, 0, 0, 0.38)); }
+.tit { position: relative; margin: 0 auto; width: fit-content; max-width: 100%; background: var(--fita); color: var(--fita-txt);
+  font-weight: 800; font-variation-settings: "opsz" 32; letter-spacing: -0.045em; word-spacing: 0.05em; line-height: 1.04; text-align: center;
+  padding: 0.3em 0.6em 0.44em; rotate: -0.8deg;
+  clip-path: polygon(1.2% 3%, 22% 1.2%, 48% 3.4%, 74% 2.1%, 99.5% 5.5%, 100% 48%, 99.2% 93%, 72% 95%, 46% 97%, 20% 95.5%, 0% 99.5%, 0.6% 50%); }
+.n2 .tit, .n5 .tit, .n8 .tit, .n11 .tit { rotate: 0.7deg; }
+.n3 .tit, .n6 .tit, .n9 .tit, .n12 .tit { rotate: -0.4deg; }
+
+/* destaque: um bloco amarelo em "escurecer" (darken) por cima da palavra. Com o amarelo da ref (azul 56) a fita (azul 23) não muda de cor. Na fita (fundo preto) a letra branca vira amarela;
+   no papel branco vira marca-texto. O motor anima o scaleX de 0 a 1 (a cor passa da esquerda pra direita). */
+.db { background: var(--amarelo); mix-blend-mode: darken; z-index: 2; transform-origin: left center; }
+.folha .db { left: -0.12em; right: -0.12em; top: 0.12em; bottom: 0.02em; }
+.dw:not(:last-child) .db { right: -0.36em; }
+.tit .db { left: -0.04em; right: -0.04em; top: -0.22em; bottom: -0.24em; }
+.cta-linha .db { left: 0; right: 0; top: 0; bottom: 0; }
+.tit .dw:not(:last-child) .db { right: -0.04em; }
+.rl { background: var(--verm); border-radius: 0.07em; height: 0.15em; margin-top: -0.06em; rotate: -3deg; }
+.tit-capa .db { left: -0.02em; right: -0.02em; top: 0.03em; bottom: -0.04em; }
+.risc .rt { color: #9C9A94; }
+.folha .risc .rt { color: #8A8781; }
+
+/* ---------- capa: faixas de fita por linha, em cima do caderno da foto ---------- */
+.t-capa { --mx: 66px; --topo: 150px; --base: 210px; --gap: 34px; }
+.t-capa .palco { align-items: center; }
+.tit-capa { background: none; padding: 0; clip-path: none; rotate: none; width: 100%; line-height: 1.3; letter-spacing: -0.04em;
+  filter: drop-shadow(0 7px 10px rgba(0, 0, 0, 0.42)); }
+.tit-capa .ln { margin: 0 auto; }
+.tit-capa .ln:nth-child(odd) { rotate: -1.4deg; }
+.tit-capa .ln:nth-child(even) { rotate: 1.1deg; }
+.tit-capa .fx { background: var(--fita); padding: 0.04em 0.3em 0.1em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.md-capa { width: 560px; height: 380px; border: 12px solid #FAFAF8; border-bottom-width: 54px; border-radius: 6px; rotate: -2.5deg;
+  box-shadow: 0 16px 30px rgba(0, 0, 0, 0.45); }
+
+/* ---------- BOLHA escrita à mão (sub, rótulo e o texto da chamada final) ---------- */
+.rot, .sub, .t-cta .folha > .txt { position: relative; display: block; width: max-content; max-width: 780px; background: #FCFCFA; color: var(--tinta);
+  font-family: "Shantell Sans", cursive; font-weight: 430; font-size: 33px; line-height: 1.22; letter-spacing: -0.012em; text-align: center;
+  border: 2.5px solid var(--tinta); border-radius: 36px; padding: 12px 30px 16px; box-shadow: 0 5px 10px rgba(0, 0, 0, 0.28); }
+.rot::after, .sub::after, .t-cta .folha > .txt::after { content: ""; position: absolute; left: 38px; bottom: -11px; width: 19px; height: 19px;
+  background: #FCFCFA; border-right: 2.5px solid var(--tinta); border-bottom: 2.5px solid var(--tinta); transform: rotate(45deg) skew(8deg, 8deg); }
+.rot .seta { display: none; }
+.sub { rotate: -1.6deg; font-size: 35px; }
+.t-capa .rot { rotate: 2deg; }
+.folha > .rot { position: absolute; top: -58px; right: 64px; rotate: 2.2deg; z-index: 6; }
+.t-numero .folha > .rot { right: auto; left: 50%; translate: -50% 0; rotate: -1.8deg; }
+.n4 .folha > .rot, .n7 .folha > .rot { rotate: -1.6deg; }
+
+/* ---------- FOLHA branca ---------- */
+.folha { position: relative; flex: 1 1 auto !important; min-height: 0; display: flex; flex-direction: column; justify-content: center; gap: 36px;
+  padding: 66px 62px 66px; background: var(--papel); border-radius: 26px; z-index: 2; rotate: var(--giro, -0.6deg);
+  box-shadow: 0 22px 34px rgba(0, 0, 0, 0.42), 0 3px 8px rgba(0, 0, 0, 0.25); }
+.sem-tit .folha { padding-top: 84px; }
+
+/* adesivos desenhados (o estilo.js põe dois por lâmina, nos cantos da folha; na capa, soltos na mesa) */
+.adesivo { position: absolute; width: 134px; height: 134px; background: center / contain no-repeat; z-index: 7; pointer-events: none;
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.35)); }
+.folha > .adesivo.sup { left: -50px; top: -74px; }
+.folha > .adesivo.inf { right: -50px; bottom: -64px; width: 128px; height: 128px; }
+.adesivo.cp-varinha { left: 24px; top: 600px; width: 140px; height: 150px; }
+.adesivo.cp-raio { left: 856px; top: 116px; width: 118px; height: 150px; }
+.adesivo.cp-arrasta { left: 744px; top: auto; bottom: 268px; width: 320px; height: 118px; }
+.adesivo.cp-coracao { left: 70px; top: 128px; width: 118px; height: 118px; }
+
+/* ---------- texto ---------- */
+.txt { display: flex; flex-direction: column; gap: 22px; }
+.folha .txt .p { font-size: 44px; line-height: 1.38; letter-spacing: -0.022em; font-weight: 480; color: #262624; }
+.t-texto .folha { padding: 80px 76px; }
+.t-texto .folha > .txt { text-align: left; gap: 34px; }
+.t-texto .folha > .txt .p { font-size: 52px; line-height: 1.34; letter-spacing: -0.03em; font-weight: 520; font-variation-settings: "opsz" 32; }
+.folha .txt b { font-weight: 760; color: var(--tinta); }
+.md { border-radius: 18px; background: #E9E8E3; box-shadow: 0 10px 22px rgba(0, 0, 0, 0.16); }
+
+/* ---------- lista: cartões ---------- */
+.lista { gap: 20px; font-size: 44px; }
+.it { gap: 26px; align-items: center; background: #fff; border: 2px solid var(--borda); border-radius: 24px; padding: 26px 30px;
+  line-height: 1.18; letter-spacing: -0.035em; font-weight: 720; color: #1b1b1d; font-variation-settings: "opsz" 32; }
+.mk { width: 1.24em; height: 1.24em; }
+.ck-c { fill: var(--fita); }
+.ck-p { stroke: var(--amarelo); stroke-width: 3.6; stroke-linecap: round; stroke-linejoin: round; }
+.mk-numero b { width: 100%; height: 100%; border-radius: 50%; background: #EFEFF1; color: #1b1b1d; font-size: 0.66em; font-weight: 600;
+  display: flex; align-items: center; justify-content: center; letter-spacing: 0; }
+.mk-ponto { width: 0.5em; }
+.mk-ponto b { width: 0.34em; height: 0.34em; border-radius: 50%; background: var(--fita); display: block; }
+.folha > .txt { text-align: center; }
+.t-lista .lista { font-size: 46px; }
+
+/* ---------- prompt: caixa de mensagem ---------- */
+.jan, .chat { background: #fff; border: 2px solid var(--borda); border-radius: 30px; padding: 22px 26px 26px; box-shadow: 0 12px 26px rgba(0, 0, 0, 0.08); }
+.jan-topo, .chat-topo { gap: 14px; font-size: 32px; font-weight: 700; letter-spacing: -0.02em; padding: 2px 4px 18px; color: var(--tinta); }
+.jan-topo .ia-ic, .chat-topo .ia-ic { width: 36px; height: 36px; fill: #D97757; }
+.ia-gpt .ia-ic { fill: #111 !important; }
+.jan-bot i { width: 12px; height: 12px; background: #DDDCD8; }
+.jan-campo { background: #FAFAF9; border: 2px solid #EDEDEA; border-radius: 22px; padding: 26px 26px 18px; }
+.jan-txt { font-size: 39px; line-height: 1.42; letter-spacing: -0.015em; color: #262624; }
+.jan-pe { margin-top: 22px; font-size: 27px; color: #77766F; }
+.enviar { width: 66px; height: 66px; border-radius: 50%; background: var(--fita); color: var(--amarelo); }
+.anexo { gap: 14px; margin-top: 18px; background: #fff; border: 2px solid #E8E7E3; border-radius: 16px; padding: 12px 18px; font-size: 29px; width: max-content; }
+.anexo-ic { width: 40px; height: 40px; border-radius: 10px; background: #F0EFEB; color: var(--cinza); }
+.jan-resp { gap: 14px; padding: 24px 6px 2px; font-size: 32px; font-weight: 650; letter-spacing: -0.02em; color: #127A43; }
+.jan-resp .ia-ic { width: 34px; height: 34px; fill: #D97757; }
+
+/* ---------- chat ---------- */
+.chat-corpo { gap: 22px; padding: 4px 4px 2px; }
+.msg { gap: 14px; }
+.msg .bolha { font-size: 36px; line-height: 1.38; letter-spacing: -0.015em; }
+.msg.eu .bolha { background: #F0EFEC; border-radius: 26px 26px 8px 26px; padding: 18px 24px; max-width: 86%; color: #262624; }
+.msg.eu .av-msg { width: 56px; height: 56px; border-radius: 50%; flex: none; }
+.msg.ia { align-items: flex-start; }
+.msg.ia .ia-ic { width: 46px; height: 46px; fill: #D97757; margin-top: 8px; }
+.msg.ia .bolha-caixa { max-width: 88%; }
+.msg.ia .bolha { padding: 8px 4px; color: var(--tinta); }
+.bolha.pontos { gap: 8px; padding: 18px 4px; color: #8E8C85; }
+.bolha.pontos b { width: 12px; height: 12px; }
+
+/* ---------- antes e depois: duas fotos coladas na folha ---------- */
+.ad { gap: 0; }
+.ad-card { background: #fff; border-radius: 16px; padding: 12px; box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2), 0 0 0 2px var(--borda); }
+.ad-antes { rotate: -1.6deg; }
+.ad-depois { rotate: 1.4deg; }
+.ad-md { aspect-ratio: 9 / 15; border-radius: 8px; box-shadow: none; }
+.ad-rot { top: -20px; left: 22px; background: var(--fita); color: var(--fita-txt); font-size: 28px; font-weight: 800; letter-spacing: -0.02em;
+  padding: 8px 18px 11px; rotate: -3deg; clip-path: polygon(2% 6%, 50% 0, 98% 8%, 100% 92%, 52% 100%, 0 94%); }
+.ad-depois .ad-rot { background: var(--amarelo); color: var(--tinta); rotate: 2.5deg; }
+.ad-meio { width: 78px; height: 78px; margin: 0 -22px; border-radius: 50%; background: var(--amarelo); color: var(--tinta); border: 3px solid var(--tinta);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.25); }
+.ad-num { gap: 28px; font-size: 68px; font-weight: 800; letter-spacing: -0.045em; font-variation-settings: "opsz" 32; }
+.ad-num .rt { color: #9A9890; }
+.ad-seta { width: 54px; height: 54px; color: var(--tinta); }
+.ad-seta .seta { width: 100%; height: 100%; }
+.ad-para { font-size: 88px; font-weight: 900; color: var(--tinta); background: var(--amarelo); padding: 0 16px; rotate: -2deg; }
+
+/* ---------- número grande ---------- */
+.t-numero .folha { align-items: center; text-align: center; gap: 30px; }
+.num-grande { font-size: 300px; font-weight: 900; letter-spacing: -0.06em; line-height: 0.92; color: var(--tinta); font-variation-settings: "opsz" 32; }
+.num-grande .pre, .num-grande .suf { font-size: 0.4em; font-weight: 800; letter-spacing: -0.03em; }
+.num-grande .pre { margin-right: 0.1em; }
+.num-grande .suf { margin-left: 0.08em; }
+.t-numero .folha > .txt .p { font-size: 40px; color: var(--cinza); text-align: center; }
+
+/* ---------- chamada final ---------- */
+.t-cta .folha { align-items: center; gap: 40px; }
+.cta-linha { background: var(--fita); color: var(--fita-txt); text-align: center; font-weight: 900; font-variation-settings: "opsz" 32;
+  letter-spacing: -0.045em; line-height: 1.02; padding: 0.16em 0.3em 0.22em; rotate: -1.4deg;
+  clip-path: polygon(1% 4%, 30% 1%, 62% 3.5%, 99.4% 1.5%, 100% 50%, 99% 97%, 64% 95%, 33% 99%, 0.4% 96%, 0 48%);
+  filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.3)); }
+.cta-linha.duas .cta-com { display: block; font-size: 0.56em; font-weight: 800; margin-bottom: 0.16em; }
+/* o pulo da palavra cria um grupo próprio: o fundo preto vai junto pra o amarelo continuar só na letra */
+.cta-pal { padding: 0.12em 0.08em; margin: -0.12em 0; background: var(--fita); }
+.t-cta .folha > .txt { rotate: 1.6deg; font-size: 34px; }
+.t-cta .folha > .txt .p { font-size: inherit; line-height: inherit; color: inherit; font-weight: inherit; letter-spacing: inherit; }
+.coment { display: flex; flex-direction: column; gap: 22px; align-self: stretch; }
+.cm-campo { background: #fff; border: 2px solid var(--borda); border-radius: 999px; padding: 14px 24px 14px 14px; gap: 18px; font-size: 33px;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08); }
+.cm-campo .av { width: 58px; height: 58px; border-radius: 50%; display: block; }
+.cm-ph { color: #93918A; }
+.cm-txt { color: var(--tinta); font-weight: 600; }
+.cm-pub { color: #0077C8; font-weight: 700; font-size: 30px; padding-right: 8px; }
+.dm { gap: 18px; background: #fff; border: 2px solid var(--borda); border-radius: 26px; padding: 20px 22px; box-shadow: 0 14px 28px rgba(0, 0, 0, 0.14); }
+.dm .av { width: 64px; height: 64px; border-radius: 50%; display: block; }
+.dm-de { font-size: 26px; color: #66645D; }
+.dm-de b { color: var(--tinta); font-weight: 700; }
+.dm-msg { font-size: 31px; font-weight: 650; letter-spacing: -0.015em; color: var(--tinta); margin-top: 4px; }
+.dm-ic { width: 60px; height: 60px; border-radius: 50%; background: var(--fita); color: var(--amarelo); align-items: center; justify-content: center; }
+
+/* tela cheia: o título vira fita por cima do vídeo, sem folha */
+.t-tela_cheia .tc-cartao { background: none; box-shadow: none; padding: 0; gap: 22px; align-items: flex-start; }
+.t-tela_cheia .tc-cartao .tit { filter: drop-shadow(0 7px 10px rgba(0, 0, 0, 0.45)); }

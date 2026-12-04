@@ -1,0 +1,31 @@
+{
+  "nome": "Pop",
+  "descricao": "Azul elétrico com grade, letras 3D com volume, cartões brancos com sombra colorida e adesivos que balançam. Chama muita atenção, bom pra público jovem e assunto leve.",
+  "fontes": [
+    {"familia": "Poppins", "arquivo": "Poppins-Black.ttf", "peso": "900"},
+    {"familia": "Poppins", "arquivo": "Poppins-ExtraBold.ttf", "peso": "800"},
+    {"familia": "Poppins", "arquivo": "Poppins-Bold.ttf", "peso": "700"},
+    {"familia": "Fraunces", "arquivo": "Fraunces-Italic.ttf", "peso": "100 900", "estilo": "italic"}
+  ],
+  "margem": 96,
+  "fator": 0.6,
+  "fator_cta": 0.7,
+  "tit": {"capa": [110, 70, 5], "normal": [80, 54, 4], "pequeno": [62, 44, 4]},
+  "aspas": false,
+  "arrasta": "Arrasta",
+  "motion": {"entra": "back.out(1.6)", "pop": "back.out(2.6)", "marca": "back.out(3)", "sobe": 34},
+  "sons": {
+    "marca": {"ids": ["humor-059"], "db": -6},
+    "risca": {"ids": ["transicao-029", "transicao-030"], "db": 0},
+    "item": {"ids": ["interface-052", "interface-053", "interface-054"], "db": 0},
+    "pop": {"ids": ["humor-059"], "db": -4},
+    "tecla": {"ids": ["interface-001", "interface-002", "interface-003"], "db": -6},
+    "enviar": {"ids": ["interface-045"], "db": 0},
+    "resposta": {"ids": ["sucesso-018"], "db": -4},
+    "msg": {"ids": ["interface-009"], "db": -2},
+    "msg2": {"ids": ["interface-012"], "db": -2},
+    "palavra": {"ids": ["humor-004"], "db": -4},
+    "conta": {"ids": ["interface-055", "interface-056"], "db": -4},
+    "notif": {"ids": ["sucesso-024"], "db": 0}
+  }
+}

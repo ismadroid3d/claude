@@ -1,0 +1,16 @@
+{
+  "estilo": "editorial",
+  "formato": "3:4",
+  "ia": "claude",
+  "tema": "Seu Tema",
+  "som": true,
+  "perfil": {"nome": "Seu Nome", "arroba": "seuarroba", "foto": "midia/perfil.jpg", "verificado": false},
+  "laminas": [
+    {"tipo": "capa", "titulo": "Pare de ~adivinhar~.\nO que faz um post *espalhar* é isso aqui.", "sub": "Arrasta pro lado."},
+    {"tipo": "texto", "rotulo": "O que pesa", "titulo": "O Instagram mede se as pessoas *mandam* o seu post.", "texto": "Envio pesa mais que curtida pra chegar em quem não te segue."},
+    {"tipo": "lista", "titulo": "Um post que espalha *tem*:", "itens": ["Capa que para o dedo", "Uma ideia por lâmina", "Algo pra salvar", "Uma prova de verdade"], "marcador": "check"},
+    {"tipo": "numero", "rotulo": "Lâminas", "numero": "8", "titulo": "é um bom tamanho pra *começar*."},
+    {"tipo": "cta", "titulo": "Quer o passo a passo completo?", "palavra": "POST", "texto": "que eu te mando no direct.", "dm": "Aqui está o passo a passo 👉"}
+  ],
+  "legenda": "O que faz um post espalhar não é sorte.\n\nComenta POST que eu te mando o passo a passo no direct."
+}

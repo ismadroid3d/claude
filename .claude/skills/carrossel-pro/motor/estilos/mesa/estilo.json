@@ -1,0 +1,38 @@
+{
+  "nome": "Mesa",
+  "descricao": "Foto de mesa de corte verde vista de cima, título em fita preta com destaque amarelo, folha branca no centro, bolha escrita à mão e adesivos desenhados balançando. Cara de bastidor de criador.",
+  "fontes": [
+    {"familia": "Inter", "arquivo": "InterVariable.ttf", "peso": "100 900"},
+    {"familia": "Shantell Sans", "arquivo": "ShantellSans.ttf", "peso": "300 800"}
+  ],
+  "margem": 100,
+  "fator": 0.5,
+  "fator_cta": 0.8,
+  "tit": {
+    "capa": [84, 56, 5],
+    "normal": [64, 48, 3],
+    "pequeno": [56, 42, 3]
+  },
+  "aspas": true,
+  "arrasta": "Arrasta",
+  "motion": {
+    "entra": "power3.out",
+    "pop": "back.out(2.4)",
+    "marca": "power2.inOut",
+    "sobe": 24
+  },
+  "sons": {
+    "marca": {"ids": ["transicao-026", "transicao-028"], "db": -2},
+    "risca": {"ids": ["humor-001", "humor-002"], "db": -3},
+    "item": {"ids": ["interface-031"], "db": 0},
+    "pop": {"ids": ["interface-052", "interface-053"], "db": 0},
+    "tecla": {"ids": ["interface-001", "interface-002", "interface-003"], "db": -6},
+    "enviar": {"ids": ["interface-028"], "db": 0},
+    "resposta": {"ids": ["sucesso-022"], "db": -2},
+    "msg": {"ids": ["interface-009"], "db": -2},
+    "msg2": {"ids": ["interface-011"], "db": -2},
+    "palavra": {"ids": ["impacto-060"], "db": 0},
+    "conta": {"ids": ["interface-055", "interface-056"], "db": -4},
+    "notif": {"ids": ["sucesso-024"], "db": 0}
+  }
+}

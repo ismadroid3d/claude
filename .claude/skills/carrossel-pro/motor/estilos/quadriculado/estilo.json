@@ -1,0 +1,52 @@
+{
+  "nome": "Quadriculado",
+  "descricao": "Papel cinza quadriculado com grão, título Inter pesado com o destaque em itálico serifado e traço terracota, cartões brancos e caixa preta de código. Cara de caderno de quem entende do assunto.",
+  "fontes": [
+    {
+      "familia": "Inter",
+      "arquivo": "inter-var-latin.woff2",
+      "peso": "100 900",
+      "faixa": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+    },
+    {
+      "familia": "Inter",
+      "arquivo": "inter-var-latin-ext.woff2",
+      "peso": "100 900",
+      "faixa": "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF"
+    },
+    { "familia": "Playfair", "arquivo": "PlayfairDisplay-Italic.ttf", "peso": "400 900", "estilo": "italic" },
+    { "familia": "Poppins", "arquivo": "Poppins-Regular.ttf", "peso": "400" },
+    { "familia": "JB Mono", "arquivo": "jbmono-400.woff2", "peso": "400" },
+    { "familia": "JB Mono", "arquivo": "jbmono-700.woff2", "peso": "700" }
+  ],
+  "margem": 84,
+  "fator": 0.56,
+  "fator_cta": 0.62,
+  "tit": {
+    "capa": [116, 70, 6],
+    "normal": [88, 56, 4],
+    "pequeno": [64, 46, 4]
+  },
+  "aspas": false,
+  "arrasta": "Arrasta",
+  "motion": {
+    "entra": "power3.out",
+    "pop": "back.out(1.8)",
+    "marca": "power2.inOut",
+    "sobe": 24
+  },
+  "sons": {
+    "marca": { "ids": ["transicao-029", "transicao-031"], "db": -3 },
+    "risca": { "ids": ["transicao-024", "transicao-025", "transicao-027"], "db": 0 },
+    "item": { "ids": ["interface-008"], "db": 0 },
+    "pop": { "ids": ["interface-052", "interface-053"], "db": 0 },
+    "tecla": { "ids": ["interface-001", "interface-002", "interface-003"], "db": -6 },
+    "enviar": { "ids": ["interface-028"], "db": 0 },
+    "resposta": { "ids": ["sucesso-022"], "db": -3 },
+    "msg": { "ids": ["interface-009"], "db": -2 },
+    "msg2": { "ids": ["interface-011"], "db": -2 },
+    "palavra": { "ids": ["impacto-068"], "db": -2 },
+    "conta": { "ids": ["interface-055", "interface-056"], "db": -4 },
+    "notif": { "ids": ["sucesso-024"], "db": 0 }
+  }
+}

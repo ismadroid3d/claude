@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 40" preserveAspectRatio="none">
+  <!-- risco de caneta por cima da palavra: uma passada forte e uma de volta, mais fina (a palavra continua legível) -->
+  <g fill="none" stroke="#1a1a1a" stroke-linecap="round">
+    <path stroke-width="6" d="M4,23 C60,19 120,22 180,18 C230,15 268,17 296,14"/>
+    <path stroke-width="2.6" opacity="0.85" d="M288,22 C230,25 160,21 100,25 C60,27 30,26 10,28"/>
+  </g>
+</svg>

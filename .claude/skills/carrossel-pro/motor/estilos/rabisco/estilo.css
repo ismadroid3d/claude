@@ -1,0 +1,153 @@
+/* RABISCO: papel branco, letra de pincel vermelha e preta, sublinhado e círculo que se desenham, caixas com contorno
+   feito à mão (o estilo.js desenha os contornos em SVG e faz a tremidinha de stop-motion). Modelo: carrossel do Federico Caballero. */
+:root { --tinta: #1a1a1a; --verm: #D7261E; --azul: #2F86E8; --cinza: #4a4a48;
+  --mx: 86px; --topo: 120px; --base: 170px; --gap: 46px; }
+html, body { background: #FAF9F5; }
+.fundo { background: #FAF9F5 url("assets/papel.jpg") center / cover no-repeat; }
+#root { font-family: "Patrick Hand", cursive; color: var(--tinta); }
+
+/* ---------- rodapé: perfil à esquerda, "arrasta" à direita ---------- */
+.rod { left: 80px; right: 80px; bottom: 62px; justify-content: space-between; }
+.rod .perfil { display: flex; align-items: center; gap: 14px; }
+.rod .av { width: 58px; height: 58px; border-radius: 52% 48% 50% 47% / 49% 53% 47% 51%; border: 3px solid var(--tinta); display: block; }
+.rod .arroba { font-family: "Gochi Hand", cursive; font-size: 30px; color: var(--tinta); }
+.rod .selo { width: 26px; height: 26px; margin-left: -6px; }
+.rod .arrasta { font-family: "Gochi Hand", cursive; font-size: 36px; color: var(--verm); gap: 10px; }
+.rod .seta { width: 54px; height: 40px; overflow: visible; }
+
+/* ---------- título de pincel ---------- */
+.tit { font-family: "Gochi Hand", cursive; font-weight: 400; line-height: 1.06; letter-spacing: 0.004em; color: var(--tinta);
+  -webkit-text-stroke: 0.036em currentColor; }
+.tit .ln:first-child:not(:last-child) { color: var(--verm); }
+.tit .dest { color: var(--verm); }
+.tit .ln:first-child:not(:last-child) .dest { color: var(--tinta); }
+.tit-capa, .t-numero .tit, .t-cta .tit { text-align: center; }
+.tit-capa { line-height: 1.04; }
+.t-capa .palco, .t-numero .palco, .t-cta .palco { align-items: center; text-align: center; }
+
+/* destaque: no título vira sublinhado vermelho de pincel; no texto vira marca-texto amarelo. O estilo.js revela da esquerda pra direita. */
+.db { left: -0.1em; right: -0.1em; top: 0.1em; bottom: 0.02em; background: url("assets/marca.svg") 0 0 / 100% 100% no-repeat; }
+.dw:not(:last-child) .db { right: -0.34em; }
+.tit .db { top: auto; bottom: -0.2em; height: 0.3em; left: -0.06em; right: -0.06em; background-image: url("assets/sublinhado.svg"); }
+.tit .dw:not(:last-child) .db { right: -0.36em; }
+.rl { left: -6%; right: -6%; top: 26%; height: 0.44em; margin: 0; border-radius: 0; background: url("assets/risco.svg") 0 0 / 100% 100% no-repeat; z-index: 2; }
+
+/* ---------- textos ---------- */
+.sub { font-size: 60px; line-height: 1.22; color: #262624; max-width: 860px; }
+.rot { display: flex; align-items: center; gap: 12px; font-family: "Gochi Hand", cursive; font-size: 46px; color: var(--verm); rotate: -2deg; }
+.rot .seta { width: 58px; height: 44px; overflow: visible; }
+.t-numero .rot, .t-capa .rot { justify-content: center; }
+.txt { display: flex; flex-direction: column; gap: 18px; }
+.txt .p { font-size: 58px; line-height: 1.22; color: #262624; }
+.txt b { font-family: "Gochi Hand", cursive; font-weight: 400; color: var(--verm); }
+.t-numero .txt .p, .t-cta .txt .p { text-align: center; }
+.md { border: 3.5px solid var(--tinta); border-radius: 24px 18px 26px 16px / 18px 26px 16px 24px; background: #EEE; box-shadow: 9px 11px 0 -3px rgba(0, 0, 0, 0.1); }
+.md-capa { height: 380px; rotate: -1.5deg; }
+
+/* ---------- caixas com contorno à mão (o SVG fica atrás do conteúdo, com z-index -1) ---------- */
+.rb { isolation: isolate; background: none !important; border: none !important; box-shadow: none !important; }
+.contorno { position: absolute; z-index: -1; overflow: visible; pointer-events: none; }
+.contorno .pose { display: none; }
+#root:not([data-pose]) .contorno .pose0, #root[data-pose="0"] .contorno .pose0,
+#root[data-pose="1"] .contorno .pose1, #root[data-pose="2"] .contorno .pose2 { display: inline; }
+
+/* ---------- lista: caixinha à mão + check vermelho que se desenha ---------- */
+.lista { gap: 34px; font-size: 62px; }
+.it { gap: 26px; align-items: center; line-height: 1.12; color: #1f1f1e; }
+.mk { width: 0.95em; height: 0.95em; }
+.ck { overflow: visible; }
+.ck-box { fill: none; stroke: var(--tinta); stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
+.ck-p { stroke: var(--verm); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+.mk-numero b { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; font-family: "Gochi Hand", cursive;
+  font-size: 0.7em; color: var(--verm); border: 3px solid var(--verm); border-radius: 52% 46% 50% 48% / 47% 53% 46% 52%; }
+.mk-ponto { width: 0.5em; }
+.mk-ponto b { width: 0.32em; height: 0.3em; display: block; background: var(--verm); border-radius: 55% 45% 50% 48% / 46% 55% 45% 52%; }
+
+/* ---------- prompt ---------- */
+.jan { padding: 26px 30px 32px; }
+.jan-topo, .chat-topo { gap: 14px; font-family: "Gochi Hand", cursive; font-size: 38px; padding: 0 4px 18px; color: var(--tinta); }
+.ia-ic { fill: #D97757; }
+.ia-gpt .ia-ic { fill: #111; }
+.jan-topo .ia-ic, .chat-topo .ia-ic { width: 42px; height: 42px; }
+.jan-bot i { width: 13px; height: 13px; background: none; border: 2.5px solid #777; }
+.jan-campo { padding: 26px 28px 20px; }
+.jan-txt { font-size: 47px; line-height: 1.26; color: #222; }
+.jan-pe { margin-top: 18px; font-size: 34px; color: #77756F; }
+.enviar { width: 72px; height: 72px; color: #fff; }
+.anexo { gap: 14px; margin-top: 18px; padding: 10px 18px; font-size: 34px; width: max-content; }
+.anexo-ic { width: 42px; height: 42px; color: var(--cinza); }
+.jan-resp { gap: 14px; padding: 26px 6px 0; font-family: "Gochi Hand", cursive; font-size: 40px; color: #1E7D45; }
+.jan-resp .ia-ic { width: 40px; height: 40px; }
+
+/* ---------- chat (balão azul como a referência) ---------- */
+.chat { padding: 26px 26px 30px; }
+.chat-corpo { gap: 26px; padding: 4px 2px; }
+.msg { gap: 16px; }
+.msg .bolha { font-size: 44px; line-height: 1.22; }
+.msg.eu .bolha { color: #fff; padding: 18px 26px 20px; max-width: 82%; }
+.msg.eu .av-msg { width: 76px; height: 76px; border-radius: 51% 49% 48% 52% / 50% 47% 53% 50%; border: 3.5px solid var(--tinta); flex: none; }
+.msg.ia { align-items: flex-start; }
+.msg.ia .ia-ic { width: 76px; height: 76px; flex: none; padding: 14px; border-radius: 50% 48% 52% 47% / 49% 52% 48% 51%; border: 3.5px solid var(--tinta);
+  background: #D97757; fill: #fff; margin-top: 4px; }
+.ia-gpt .msg.ia .ia-ic { background: #fff; fill: #111; }
+.msg.ia .bolha-caixa { max-width: 84%; }
+.msg.ia .bolha { padding: 18px 26px 20px; color: #1f1f1e; }
+.bolha.pontos { gap: 9px; padding: 24px 26px; color: #8a8a86; }
+.bolha.pontos b { width: 13px; height: 13px; }
+
+/* ---------- antes e depois ---------- */
+.ad { gap: 0; }
+.ad-card { padding: 14px; }
+.ad-antes { rotate: -1.4deg; }
+.ad-depois { rotate: 1.2deg; }
+.ad-md { aspect-ratio: 9 / 15; border: none; border-radius: 12px; box-shadow: none; }
+.ad-rot { top: 26px; left: 26px; color: #fff; font-family: "Gochi Hand", cursive; font-size: 30px; letter-spacing: 0.02em; text-transform: uppercase; padding: 6px 20px 8px; }
+.ad-meio { width: 84px; height: 84px; margin: 0 -24px; color: var(--tinta); }
+.ad-meio .seta { overflow: visible; }
+.ad-num { gap: 28px; font-family: "Gochi Hand", cursive; font-size: 76px; -webkit-text-stroke: 0.03em currentColor; }
+.ad-num .rt { color: #8a8884; }
+.ad-seta { width: 60px; height: 50px; color: var(--verm); }
+.ad-seta .seta { width: 100%; height: 100%; overflow: visible; }
+.ad-para { font-family: "Permanent Marker", cursive; color: var(--verm); font-size: 92px; -webkit-text-stroke: 0; }
+
+/* ---------- número grande ---------- */
+.num-grande { font-family: "Permanent Marker", cursive; font-size: 360px; line-height: 1.02; color: var(--verm); letter-spacing: 0; position: relative; }
+.num-grande .pre, .num-grande .suf { font-size: 0.42em; }
+.num-grande .pre { margin-right: 0.08em; }
+.num-grande .suf { margin-left: 0.06em; }
+
+/* ---------- chamada final: palavra entre aspas dentro do círculo vermelho ---------- */
+.cta-linha { text-align: center; line-height: 1.04; color: var(--tinta); position: relative; }
+.cta-linha .cta-com { font-family: "Gochi Hand", cursive; -webkit-text-stroke: 0.03em currentColor; }
+.cta-linha.duas .cta-com { display: block; font-size: 0.6em; margin-bottom: 0.36em; }
+.cta-pal { padding: 0 0.12em; }
+.cta-t { font-family: "Permanent Marker", cursive; color: var(--verm); }
+.cta-pal .db { display: none; }
+.circulo { position: absolute; left: -12%; right: -12%; top: -30%; bottom: -46%; width: 124%; height: 176%; overflow: visible; z-index: -1; pointer-events: none; }
+.circulo path, .enfeite path { fill: none; stroke: var(--verm); stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; vector-effect: non-scaling-stroke; }
+.circulo path { stroke-width: 7; }
+.circulo path + path { stroke-width: 3.6; opacity: 0.85; }
+.enfeite { position: absolute; width: 74px; height: 96px; overflow: visible; pointer-events: none; }
+.enfeite path { stroke-width: 5; }
+.t-cta .palco > .txt .p { font-size: 54px; }
+.coment { display: flex; flex-direction: column; gap: 22px; align-self: stretch; margin-top: 8px; text-align: left; }
+.cm-campo { padding: 14px 26px 14px 14px; gap: 18px; font-size: 44px; }
+.cm-campo .av { width: 62px; height: 62px; border-radius: 50%; border: 3px solid var(--tinta); display: block; }
+.cm-ph { color: #8f8d87; }
+.cm-txt { color: var(--tinta); }
+.cm-pub { font-family: "Gochi Hand", cursive; color: var(--azul); font-size: 36px; padding-right: 8px; }
+.dm { gap: 18px; padding: 20px 24px; text-align: left; }
+.dm .av { width: 68px; height: 68px; border-radius: 50%; border: 3px solid var(--tinta); display: block; }
+.dm-de { font-size: 32px; color: #66645E; }
+.dm-de b { color: var(--tinta); font-weight: 400; font-family: "Gochi Hand", cursive; }
+.dm-msg { font-size: 42px; color: var(--tinta); margin-top: 2px; }
+.dm-ic { width: 64px; height: 64px; color: #fff; align-items: center; justify-content: center; }
+
+/* rabiscos soltos da capa: seta enrolada apontando pro "arrasta" */
+.seta-capa { position: absolute; right: 150px; bottom: 118px; width: 250px; height: 150px; overflow: visible; pointer-events: none; }
+.seta-capa path { fill: none; stroke: var(--verm); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; }
+
+/* tela cheia: rodapé claro e cartão com contorno de caneta */
+.t-tela_cheia .rod .arroba, .t-tela_cheia .rod .arrasta { color: #fff; text-shadow: 0 1px 10px rgba(0,0,0,0.45); }
+.t-tela_cheia .tc-cartao { background: #FBFAF6; border: 3.5px solid #1A1A1A; border-radius: 255px 18px 225px 18px / 18px 225px 18px 255px;
+  box-shadow: 7px 9px 0 rgba(0, 0, 0, 0.35); rotate: -1deg; }

@@ -1,0 +1,5 @@
+Efeitos sonoros do CARROSSEL PRO
+
+- CC0 1.0 (domínio público), Kenney (www.kenney.nl)
+- CC0 1.0 (domínio público), SSE Library / USC Cinema no Internet Archive
+- gerado pelo editor-video (helpers/efeitos_gerar.py), código próprio

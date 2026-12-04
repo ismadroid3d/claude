@@ -1,0 +1,52 @@
+{
+  "nome": "Noturno",
+  "descricao": "Fundo quase preto com brilho roxo, título branco com o destaque em itálico serifado degradê (pêssego, rosa e lilás), cartões escuros com borda fina e caixa de PROMPT. Cara de tecnologia premium.",
+  "fontes": [
+    {
+      "familia": "Inter",
+      "arquivo": "inter-var-latin.woff2",
+      "peso": "100 900",
+      "faixa": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+    },
+    {
+      "familia": "Inter",
+      "arquivo": "inter-var-latin-ext.woff2",
+      "peso": "100 900",
+      "faixa": "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF"
+    },
+    { "familia": "Instrument Serif", "arquivo": "InstrumentSerif-Italic.ttf", "peso": "400", "estilo": "italic" },
+    { "familia": "JB Mono", "arquivo": "jbmono-400.woff2", "peso": "400" },
+    { "familia": "JB Mono", "arquivo": "jbmono-500.woff2", "peso": "500" },
+    { "familia": "JB Mono", "arquivo": "jbmono-700.woff2", "peso": "700" }
+  ],
+  "margem": 64,
+  "fator": 0.52,
+  "fator_cta": 0.62,
+  "tit": {
+    "capa": [112, 68, 6],
+    "normal": [92, 58, 4],
+    "pequeno": [62, 44, 4]
+  },
+  "aspas": false,
+  "arrasta": "Arrasta",
+  "motion": {
+    "entra": "power3.out",
+    "pop": "back.out(1.6)",
+    "marca": "power2.out",
+    "sobe": 30
+  },
+  "sons": {
+    "marca": { "ids": ["revelacao-019", "revelacao-014"], "db": -4 },
+    "risca": { "ids": ["transicao-026", "transicao-030"], "db": -2 },
+    "item": { "ids": ["tecnologia-010"], "db": -6 },
+    "pop": { "ids": ["interface-013", "interface-014"], "db": -2 },
+    "tecla": { "ids": ["interface-001", "interface-002", "interface-003"], "db": -7 },
+    "enviar": { "ids": ["transicao-039"], "db": -3 },
+    "resposta": { "ids": ["sucesso-023"], "db": -4 },
+    "msg": { "ids": ["interface-012"], "db": -2 },
+    "msg2": { "ids": ["interface-010"], "db": -3 },
+    "palavra": { "ids": ["revelacao-017"], "db": -2 },
+    "conta": { "ids": ["interface-055", "interface-056"], "db": -5 },
+    "notif": { "ids": ["sucesso-025"], "db": -2 }
+  }
+}
